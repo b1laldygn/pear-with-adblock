@@ -808,18 +808,27 @@
       "description": "Oynatma için global kısayol tuşları (oynat/duraklat/sonraki/önceki) ayarlamaya ve medya tuşlarını geçersiz kılarak medya OSD'sini kapatmaya, arama yapmak için Ctrl/CMD + F tuşlarını açmaya, medya tuşları için Linux MPRIS desteğini açmaya ve ileri düzey kullanıcılar için özel kısayol tuşlarına izin verir",
       "menu": {
         "override-media-keys": "Medya Tuşlarını Geçersiz Kıl",
-        "set-keybinds": "Global Şarkı Kontrollerini Ayarla"
+        "set-keybinds": "Global Şarkı Kontrollerini Ayarla",
+        "set-local-keybinds": "Yerel Şarkı Kontrollerini Ayarla"
       },
       "name": "Kısayollar (& MPRIS)",
       "prompt": {
         "keybind": {
           "keybind-options": {
-            "next": "İler",
+            "backward": "5 sn Geri",
+            "forward": "5 sn İleri",
+            "next": "Sonraki",
             "play-pause": "Oynat / Durdur",
-            "previous": "Önceki"
+            "previous": "Önceki",
+            "repeat": "Tekrar Modunu Değiştir",
+            "shuffle": "Karışık Çalmayı Aç/Kapat"
           },
           "label": "Şarkı Kontrolü için Genel Tuş Atamaları'nı seçin:",
           "title": "Genel Tuş Atamaları"
+        },
+        "local-keybind": {
+          "label": "Şarkı Kontrolü için Yerel Tuş Atamalarını seçin:",
+          "title": "Yerel Tuş Atamaları"
         }
       }
     },

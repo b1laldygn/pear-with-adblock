@@ -1,13 +1,22 @@
 import { t } from '@/i18n';
 import { createPlugin } from '@/utils';
 
-import { onMainLoad } from './main';
+import { onConfigChange as onMainConfigChange, onMainLoad } from './main';
 import { onMenu } from './menu';
+import {
+  onConfigChange as onRendererConfigChange,
+  onRendererLoad,
+  onRendererUnload,
+} from './renderer';
 
 export type ShortcutMappingType = {
   previous: string;
   playPause: string;
   next: string;
+  forward: string;
+  backward: string;
+  shuffle: string;
+  repeat: string;
 };
 export type ShortcutsPluginConfig = {
   enabled: boolean;
@@ -19,22 +28,38 @@ export type ShortcutsPluginConfig = {
 export default createPlugin({
   name: () => t('plugins.shortcuts.name'),
   description: () => t('plugins.shortcuts.description'),
-  restartNeeded: true,
+  restartNeeded: false,
   config: {
-    enabled: false,
+    enabled: true,
     overrideMediaKeys: false,
     global: {
       previous: '',
       playPause: '',
       next: '',
+      forward: '',
+      backward: '',
+      shuffle: '',
+      repeat: '',
     },
     local: {
-      previous: '',
+      previous: 'CommandOrControl+Left',
       playPause: '',
-      next: '',
+      next: 'CommandOrControl+Right',
+      forward: 'CommandOrControl+Up',
+      backward: 'CommandOrControl+Down',
+      shuffle: 'Return',
+      repeat: 'CommandOrControl+Return',
     },
   } as ShortcutsPluginConfig,
   menu: onMenu,
 
-  backend: onMainLoad,
+  backend: {
+    start: onMainLoad,
+    onConfigChange: onMainConfigChange,
+  },
+  renderer: {
+    start: onRendererLoad,
+    onConfigChange: onRendererConfigChange,
+    stop: onRendererUnload,
+  },
 });
